@@ -50,7 +50,8 @@
     // Javascript Jade Proto Helpers
     import {
         set_pin,
-        get_pin
+        get_pin,
+        clear_qr_pin_code
     } from '#lib/utils/jade-proto.js';
 
     /*************************************************
@@ -204,6 +205,7 @@
     onDestroy(() => {
         if (typeof window !== 'undefined')
             onCameraStop();
+        clear_qr_pin_code();
     })
 
     /**

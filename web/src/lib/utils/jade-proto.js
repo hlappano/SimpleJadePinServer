@@ -582,9 +582,7 @@ export function set_pin() {
                 let json_response = JSON.parse(this.responseText);
                 let data = json_response.data;
                 
-                if (typeof qrcode2_interval !== 'undefined') {
-                    clearInterval(qrcode2_interval);
-                }
+                clear_qr_pin_code();
 
                 bcur2_fragments = bcur_encode_object({
                     "id": "0",
@@ -627,9 +625,7 @@ export function get_pin() {
                 let json_response = JSON.parse(this.responseText);
                 let data = json_response.data;
 
-                if (typeof qrcode2_interval !== 'undefined') {
-                    clearInterval(qrcode2_interval);
-                }
+                clear_qr_pin_code();
 
                 bcur2_fragments = bcur_encode_object({
                     "id": "0",
@@ -662,4 +658,16 @@ export function get_pin() {
         xhttp.setRequestHeader("Content-type", "application/json");
         xhttp.send('{"data": "' + request_data + '"}');
     });
+}
+
+export function clear_qr_pin_code() {
+    if (typeof qrcode2_interval !== 'undefined') {
+        clearInterval(qrcode2_interval);
+    }
+
+    // Clear the DOM content for a clean slate
+    const qrElement = document.getElementById("qrcode2");
+    if (qrElement) {
+        qrElement.innerHTML = '';
+    }
 }
